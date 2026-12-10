@@ -46,6 +46,24 @@ func TestAnalyzer_DeduplicateHugoOverGoMod(t *testing.T) {
 	assert.NotContains(t, buildSystems, string(analyzerapi.BuildSystemGoMod))
 }
 
+func TestAnalyzer_DeduplicateMkdocsOverPython(t *testing.T) {
+	fixtureDir := filepath.Join("..", "testdata", "mkdocs-python")
+	tmpDir := t.TempDir()
+	assert.NoError(t, copyDir(fixtureDir, tmpDir))
+
+	rs := NewAnalyzer()
+	out := rs.Scan(tmpDir)
+
+	// requirements.txt in a mkdocs site holds mkdocs plugins, only the mkdocs module should remain
+	var buildSystems []string
+	for _, module := range out {
+		buildSystems = append(buildSystems, string(module.BuildSystem))
+	}
+
+	assert.Contains(t, buildSystems, string(analyzerapi.BuildSystemMkdocs))
+	assert.NotContains(t, buildSystems, string(analyzerapi.BuildSystemRequirementsTXT))
+}
+
 func copyDir(src string, dst string) error {
 	entries, err := os.ReadDir(src)
 	if err != nil {
