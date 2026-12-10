@@ -1,0 +1,6 @@
+baseURL = "https://example.org/"
+title = "Hugo with Go Modules"
+
+[module]
+  [[module.imports]]
+    path = "github.com/example/hugo-theme"

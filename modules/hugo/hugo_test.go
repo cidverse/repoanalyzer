@@ -22,3 +22,14 @@ func TestAnalyzer_AnalyzeHugo(t *testing.T) {
 		t.Logf("result[%d]: %+v", i, *item)
 	}
 }
+
+func TestAnalyzer_AnalyzeHugoWithGoMod(t *testing.T) {
+	ctx := analyzerapi.GetAnalyzerContext(analyzerapi.GetTestDataDir(t, "hugo-gomod"))
+
+	analyzer := Analyzer{}
+	result := analyzer.Scan(ctx)
+
+	assert.Len(t, result, 1)
+	assert.Equal(t, "hugo-gomod", result[0].Name)
+	assert.Equal(t, analyzerapi.ModuleCategoryGo, result[0].Category)
+}

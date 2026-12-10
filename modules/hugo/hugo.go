@@ -2,6 +2,7 @@ package hugo
 
 import (
 	"path/filepath"
+	"slices"
 
 	"github.com/cidverse/cidverseutils/filesystem"
 	"github.com/cidverse/repoanalyzer/analyzerapi"
@@ -15,35 +16,47 @@ func (a Analyzer) GetName() string {
 	return "hugo"
 }
 
+// hugoConfigFiles are hugo-specific config names (hugo >= 0.110)
+var hugoConfigFiles = []string{"hugo.toml", "hugo.yaml", "hugo.yml", "hugo.json"}
+
+// legacyConfigFiles are generic config names, only accepted if a content directory exists
+var legacyConfigFiles = []string{"config.toml", "config.yaml", "config.yml", "config.json"}
+
 func (a Analyzer) Scan(ctx analyzerapi.AnalyzerContext) []*analyzerapi.ProjectModule {
 	var result []*analyzerapi.ProjectModule
 
-	// hugo
-	for _, file := range append(ctx.FilesByExtension["toml"], ctx.FilesByExtension["yaml"]...) {
+	var candidates []string
+	for _, ext := range []string{"toml", "yaml", "yml", "json"} {
+		candidates = append(candidates, ctx.FilesByExtension[ext]...)
+	}
+
+	for _, file := range candidates {
 		filename := filepath.Base(file)
-		if filename == "config.toml" || filename == "config.yaml" {
-			hugoDir := filepath.Dir(file)
-			if filesystem.DirectoryExists(filepath.Join(hugoDir, "content")) {
-				// module
-				module := analyzerapi.ProjectModule{
-					ID:                analyzerapi.GetSlugFromPath(ctx.ProjectDir, file, a.GetName()),
-					RootDirectory:     ctx.ProjectDir,
-					Directory:         filepath.Dir(file),
-					Name:              filepath.Base(filepath.Dir(file)),
-					Slug:              slug.Make(filepath.Base(filepath.Dir(file))),
-					Discovery:         []analyzerapi.ProjectModuleDiscovery{{File: file}},
-					Type:              analyzerapi.ModuleTypeBuildSystem,
-					BuildSystem:       analyzerapi.BuildSystemHugo,
-					BuildSystemSyntax: analyzerapi.BuildSystemSyntaxDefault,
-					Language:          nil,
-					Dependencies:      nil,
-					Submodules:        nil,
-					Files:             ctx.Files,
-					FilesByExtension:  ctx.FilesByExtension,
-				}
-				analyzerapi.AddModuleToResult(&result, &module)
+		hugoDir := filepath.Dir(file)
+		if !slices.Contains(hugoConfigFiles, filename) {
+			if !slices.Contains(legacyConfigFiles, filename) || !filesystem.DirectoryExists(filepath.Join(hugoDir, "content")) {
+				continue
 			}
 		}
+
+		module := analyzerapi.ProjectModule{
+			ID:                analyzerapi.GetSlugFromPath(ctx.ProjectDir, file, a.GetName()),
+			RootDirectory:     ctx.ProjectDir,
+			Directory:         hugoDir,
+			Name:              filepath.Base(hugoDir),
+			Slug:              slug.Make(filepath.Base(hugoDir)),
+			Discovery:         []analyzerapi.ProjectModuleDiscovery{{File: file}},
+			Type:              analyzerapi.ModuleTypeBuildSystem,
+			Category:          analyzerapi.ModuleCategoryGo, // go.mod in a hugo site is used for hugo modules, not a real go module
+			BuildSystem:       analyzerapi.BuildSystemHugo,
+			BuildSystemSyntax: analyzerapi.BuildSystemSyntaxDefault,
+			Language:          nil,
+			Dependencies:      nil,
+			Submodules:        nil,
+			Files:             ctx.Files,
+			FilesByExtension:  ctx.FilesByExtension,
+		}
+		analyzerapi.AddModuleToResult(&result, &module)
 	}
 
 	return result

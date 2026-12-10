@@ -28,6 +28,24 @@ func TestAnalyzer_DeduplicateRspressOverNode(t *testing.T) {
 	assert.NotContains(t, buildSystems, string(analyzerapi.BuildSystemNpm))
 }
 
+func TestAnalyzer_DeduplicateHugoOverGoMod(t *testing.T) {
+	fixtureDir := filepath.Join("..", "testdata", "hugo-gomod")
+	tmpDir := t.TempDir()
+	assert.NoError(t, copyDir(fixtureDir, tmpDir))
+
+	rs := NewAnalyzer()
+	out := rs.Scan(tmpDir)
+
+	// go.mod in a hugo site is used for hugo modules, only the hugo module should remain
+	var buildSystems []string
+	for _, module := range out {
+		buildSystems = append(buildSystems, string(module.BuildSystem))
+	}
+
+	assert.Contains(t, buildSystems, string(analyzerapi.BuildSystemHugo))
+	assert.NotContains(t, buildSystems, string(analyzerapi.BuildSystemGoMod))
+}
+
 func copyDir(src string, dst string) error {
 	entries, err := os.ReadDir(src)
 	if err != nil {
@@ -36,6 +54,15 @@ func copyDir(src string, dst string) error {
 	for _, entry := range entries {
 		srcPath := filepath.Join(src, entry.Name())
 		dstPath := filepath.Join(dst, entry.Name())
+		if entry.IsDir() {
+			if err := os.MkdirAll(dstPath, 0o755); err != nil {
+				return err
+			}
+			if err := copyDir(srcPath, dstPath); err != nil {
+				return err
+			}
+			continue
+		}
 		content, err := os.ReadFile(srcPath)
 		if err != nil {
 			return err

@@ -10,6 +10,7 @@ import (
 var buildSystemPriority = map[analyzerapi.ProjectBuildSystem]int{
 	analyzerapi.BuildSystemRspress:         100,
 	analyzerapi.BuildSystemQuartz:          90,
+	analyzerapi.BuildSystemHugo:            110, // hugo sites may contain a go.mod for hugo modules
 	analyzerapi.BuildSystemNpm:             10,
 	analyzerapi.BuildSystemGradle:          100,
 	analyzerapi.BuildSystemMaven:           100,
