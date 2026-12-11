@@ -35,7 +35,7 @@ var AllScanners = []analyzerapi.Scanner{
 	composer.Analyzer{},
 	container.Analyzer{},
 	deploymentdotenv.Analyzer{
-		AllowedEnvironmentNames: []string{"dev", "development", "test", "stage", "staging", "production"},
+		AllowedEnvironmentNames: []string{"dev", "development", "test", "stage", "staging", "prod", "production"},
 	},
 	dotnet.Analyzer{},
 	githubworkflow.Analyzer{},
