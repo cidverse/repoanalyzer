@@ -19,6 +19,13 @@ func (a Analyzer) GetName() string {
 func (a Analyzer) Scan(ctx analyzerapi.AnalyzerContext) []*analyzerapi.ProjectModule {
 	var result []*analyzerapi.ProjectModule
 
+	var moduleDirs []string
+	for _, file := range ctx.FilesByExtension["mod"] {
+		if filepath.Base(file) == "go.mod" {
+			moduleDirs = append(moduleDirs, filepath.Dir(file))
+		}
+	}
+
 	for _, file := range ctx.FilesByExtension["mod"] {
 		filename := filepath.Base(file)
 
@@ -66,6 +73,7 @@ func (a Analyzer) Scan(ctx analyzerapi.AnalyzerContext) []*analyzerapi.ProjectMo
 				Discovery:         []analyzerapi.ProjectModuleDiscovery{{File: file}},
 				Type:              analyzerapi.ModuleTypeBuildSystem,
 				Category:          analyzerapi.ModuleCategoryGo,
+				Role:              detectRole(filepath.Dir(file), ctx.FilesByExtension["go"], moduleDirs),
 				BuildSystem:       analyzerapi.BuildSystemGoMod,
 				BuildSystemSyntax: analyzerapi.BuildSystemSyntaxDefault,
 				Language:          analyzerapi.GetSingleLanguageMap(analyzerapi.LanguageGolang, goVersion),

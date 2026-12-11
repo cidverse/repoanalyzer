@@ -21,6 +21,7 @@ type ProjectModule struct {
 	Slug                  string                     `json:"slug"`                   // Slug contains an url/folder name compatible name of the module
 	Type                  ModuleType                 `json:"type"`                   // Type of the module
 	Category              ModuleCategory             `json:"category"`               // Category of the module, e.g. node, go, java, python, ... only applies to modules of type build_system
+	Role                  ModuleRole                 `json:"role,omitempty"`         // Role of the module in the repository (site, library, application, test), empty if unknown
 	BuildSystem           ProjectBuildSystem         `json:"build_system"`           // BuildSystem used in this project, only applies to modules of type build_system
 	BuildSystemSyntax     ProjectBuildSystemSyntax   `json:"build_system_syntax"`    // BuildSystemSyntax used in this project, only applies to modules of type build_system
 	SpecificationType     SpecificationType          `json:"specification_type"`     // SpecificationType that was found, only applies to modules of type spec
@@ -53,13 +54,22 @@ const (
 type ModuleCategory string
 
 const (
-	ModuleCategoryNode   ModuleCategory = "node"   // node/npm based project, includes node-based static site generators (e.g. rspress, quartz)
+	ModuleCategoryNode   ModuleCategory = "node"   // node/npm based project, includes node-based static site generators (e.g. rspress)
 	ModuleCategoryGo     ModuleCategory = "go"     // go module project (go.mod)
 	ModuleCategoryJava   ModuleCategory = "java"   // java project (maven, gradle)
 	ModuleCategoryPython ModuleCategory = "python" // python project
 	ModuleCategoryRust   ModuleCategory = "rust"   // rust project (cargo)
 	ModuleCategoryPhp    ModuleCategory = "php"    // php project (composer)
 	ModuleCategoryDotNet ModuleCategory = "dotnet" // dotnet project
+)
+
+type ModuleRole string
+
+const (
+	ModuleRoleSite        ModuleRole = "site"        // content-driven static site incl. docs (hugo, rspress, mkdocs/techdocs), not SPAs
+	ModuleRoleLibrary     ModuleRole = "library"     // package consumed by other code
+	ModuleRoleApplication ModuleRole = "application" // runnable artifact, e.g. service, cli, web app
+	ModuleRoleTest        ModuleRole = "test"        // test suite, e.g. bruno collections
 )
 
 type ProjectLanguage string
@@ -102,7 +112,7 @@ const (
 	BuildSystemCargo           ProjectBuildSystem = "cargo"
 	BuildSystemNix             ProjectBuildSystem = "nix"
 	BuildSystemAnsible         ProjectBuildSystem = "ansible"
-	BuildSystemQuartz          ProjectBuildSystem = "quartz"
+	BuildSystemBruno           ProjectBuildSystem = "bruno"
 )
 
 type ProjectBuildSystemSyntax string

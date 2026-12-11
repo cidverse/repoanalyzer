@@ -16,6 +16,7 @@ func TestAnalyzer_AnalyzeHugo(t *testing.T) {
 	// module
 	assert.Len(t, result, 1)
 	assert.Equal(t, "hugo", result[0].Name)
+	assert.Equal(t, analyzerapi.ModuleRoleSite, result[0].Role)
 
 	// print result
 	for i, item := range result {
@@ -32,4 +33,5 @@ func TestAnalyzer_AnalyzeHugoWithGoMod(t *testing.T) {
 	assert.Len(t, result, 1)
 	assert.Equal(t, "hugo-gomod", result[0].Name)
 	assert.Equal(t, analyzerapi.ModuleCategoryGo, result[0].Category)
+	assert.Equal(t, analyzerapi.ModuleRoleSite, result[0].Role)
 }

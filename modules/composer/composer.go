@@ -27,7 +27,9 @@ func (a Analyzer) Scan(ctx analyzerapi.AnalyzerContext) []*analyzerapi.ProjectMo
 			// parse composer.json
 			composerJSON, err := ParseComposerJSON(file)
 			var repositories []analyzerapi.ProjectRepository
+			var role analyzerapi.ModuleRole
 			if err == nil {
+				role = detectRole(composerJSON)
 				if val, ok := composerJSON.Require["php"]; ok {
 					language[analyzerapi.LanguagePHP] = regexp.MustCompile("[^0-9.]").ReplaceAllString(val, "")
 				}
@@ -43,6 +45,7 @@ func (a Analyzer) Scan(ctx analyzerapi.AnalyzerContext) []*analyzerapi.ProjectMo
 				Discovery:         []analyzerapi.ProjectModuleDiscovery{{File: file}},
 				Type:              analyzerapi.ModuleTypeBuildSystem,
 				Category:          analyzerapi.ModuleCategoryPhp,
+				Role:              role,
 				BuildSystem:       analyzerapi.BuildSystemComposer,
 				BuildSystemSyntax: analyzerapi.BuildSystemSyntaxDefault,
 				Language:          language,

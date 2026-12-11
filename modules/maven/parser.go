@@ -26,7 +26,7 @@ type PomXML struct {
 				Goals []string `xml:"goals>goal"`
 			} `xml:"executions>execution"`
 		} `xml:"plugins>plugin"`
-	}
+	} `xml:"build"`
 	Repositories []struct {
 		ID        string `xml:"id"`
 		URL       string `xml:"url"`

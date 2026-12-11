@@ -7,10 +7,18 @@ import (
 )
 
 type PackageJSON struct {
-	Name         string
-	Version      string
-	Dependencies map[string]string
-	Scripts      map[string]string
+	Name            string
+	Version         string
+	Private         bool
+	Main            string
+	Module          string
+	Types           string
+	Exports         json.RawMessage
+	Bin             json.RawMessage
+	Workspaces      json.RawMessage
+	Dependencies    map[string]string
+	DevDependencies map[string]string `json:"devDependencies"`
+	Scripts         map[string]string
 }
 
 // ParsePackageJSON will parse the package.json to evaluate its content

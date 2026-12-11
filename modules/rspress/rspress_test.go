@@ -18,6 +18,7 @@ func TestAnalyzer_AnalyzeRspress(t *testing.T) {
 	assert.Equal(t, "rspress", result[0].Name)
 	assert.Equal(t, "rspress", string(result[0].BuildSystem))
 	assert.Equal(t, "default", string(result[0].BuildSystemSyntax))
+	assert.Equal(t, analyzerapi.ModuleRoleSite, result[0].Role)
 
 	// print result
 	for i, item := range result {

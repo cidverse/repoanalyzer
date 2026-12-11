@@ -19,6 +19,7 @@ func TestAnalyzer_AnalyzeMaven(t *testing.T) {
 	assert.Equal(t, "maven", string(result[0].BuildSystem))
 	assert.Equal(t, string(analyzerapi.BuildSystemSyntaxDefault), string(result[0].BuildSystemSyntax))
 	assert.Equal(t, "1.8", result[0].Language[analyzerapi.LanguageJava])
+	assert.Equal(t, analyzerapi.ModuleRoleLibrary, result[0].Role)
 	assert.Len(t, result[0].Dependencies, 1)
 	assert.Equal(t, "maven", result[0].Dependencies[0].Type)
 	assert.Equal(t, "junit:junit", result[0].Dependencies[0].ID)

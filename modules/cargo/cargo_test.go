@@ -19,6 +19,7 @@ func TestAnalyzer_AnalyzeCargo(t *testing.T) {
 	assert.Equal(t, analyzerapi.ModuleTypeBuildSystem, result[0].Type)
 	assert.Equal(t, "cargo", string(result[0].BuildSystem))
 	assert.Equal(t, "default", string(result[0].BuildSystemSyntax))
+	assert.Equal(t, analyzerapi.ModuleRoleApplication, result[0].Role)
 
 	// print result
 	for i, item := range result {

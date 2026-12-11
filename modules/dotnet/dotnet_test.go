@@ -38,6 +38,7 @@ func TestAnalyzer_AnalyzeVisualStudioSolutionNested(t *testing.T) {
 	assert.Equal(t, analyzerapi.ModuleTypeBuildSystem, result[0].Type)
 	assert.Equal(t, analyzerapi.BuildSystemDotNet, result[0].BuildSystem)
 	assert.Equal(t, analyzerapi.BuildSystemSyntaxDotNetSLN, result[0].BuildSystemSyntax)
+	assert.Equal(t, analyzerapi.ModuleRoleApplication, result[0].Role)
 	assert.Len(t, result[0].Submodules, 1)
 	assert.Equal(t, "dotnet-nested-hello-world", result[0].Submodules[0].Name)
 	assert.Equal(t, analyzerapi.ModuleTypeBuildSystem, result[0].Submodules[0].Type)

@@ -8,7 +8,9 @@ import (
 )
 
 type Config struct {
-	Package Package `toml:"package"`
+	Package Package          `toml:"package"`
+	Lib     map[string]any   `toml:"lib"`
+	Bin     []map[string]any `toml:"bin"`
 }
 
 type Package struct {

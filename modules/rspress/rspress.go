@@ -22,6 +22,7 @@ func (a Analyzer) Scan(ctx analyzerapi.AnalyzerContext) []*analyzerapi.ProjectMo
 		case "rspress.config.ts", "rspress.config.mjs", "rspress.config.js", "rspress.config.mts", "rspress.config.cts":
 			module := analyzerapi.CreateProjectBuildSystemModule(ctx, file, a.GetName(), analyzerapi.BuildSystemRspress)
 			module.Category = analyzerapi.ModuleCategoryNode
+			module.Role = analyzerapi.ModuleRoleSite
 			analyzerapi.AddModuleToResult(&result, module)
 		}
 	}

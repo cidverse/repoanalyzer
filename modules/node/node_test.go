@@ -15,6 +15,9 @@ func TestAnalyzer_AnalyzeReact(t *testing.T) {
 	analyzer := Analyzer{}
 	result := analyzer.Scan(ctx)
 
+	assert.Len(t, result, 1)
+	assert.Equal(t, analyzerapi.ModuleRoleApplication, result[0].Role)
+
 	// print result
 	for i, item := range result {
 		t.Logf("result[%d]: %+v", i, *item)

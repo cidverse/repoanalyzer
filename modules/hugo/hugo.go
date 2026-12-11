@@ -48,6 +48,7 @@ func (a Analyzer) Scan(ctx analyzerapi.AnalyzerContext) []*analyzerapi.ProjectMo
 			Discovery:         []analyzerapi.ProjectModuleDiscovery{{File: file}},
 			Type:              analyzerapi.ModuleTypeBuildSystem,
 			Category:          analyzerapi.ModuleCategoryGo, // go.mod in a hugo site is used for hugo modules, not a real go module
+			Role:              analyzerapi.ModuleRoleSite,
 			BuildSystem:       analyzerapi.BuildSystemHugo,
 			BuildSystemSyntax: analyzerapi.BuildSystemSyntaxDefault,
 			Language:          nil,

@@ -65,6 +65,7 @@ func (a Analyzer) Scan(ctx analyzerapi.AnalyzerContext) []*analyzerapi.ProjectMo
 				Discovery:         []analyzerapi.ProjectModuleDiscovery{{File: file}},
 				Type:              analyzerapi.ModuleTypeBuildSystem,
 				Category:          analyzerapi.ModuleCategoryNode,
+				Role:              detectRole(packageData),
 				BuildSystem:       analyzerapi.BuildSystemNpm,
 				BuildSystemSyntax: analyzerapi.BuildSystemSyntaxDefault,
 				Language:          language,

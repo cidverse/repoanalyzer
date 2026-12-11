@@ -50,6 +50,7 @@ func (a Analyzer) Scan(ctx analyzerapi.AnalyzerContext) []*analyzerapi.ProjectMo
 			Discovery:         []analyzerapi.ProjectModuleDiscovery{{File: file}},
 			Type:              analyzerapi.ModuleTypeBuildSystem,
 			Category:          analyzerapi.ModuleCategoryJava,
+			Role:              detectRole(pomXML),
 			BuildSystem:       analyzerapi.BuildSystemMaven,
 			BuildSystemSyntax: analyzerapi.BuildSystemSyntaxDefault,
 			Language:          language,

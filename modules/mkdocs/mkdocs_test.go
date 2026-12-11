@@ -18,6 +18,7 @@ func TestAnalyzer_AnalyzeMkdocs(t *testing.T) {
 	assert.Equal(t, "mkdocs", result[0].Name)
 	assert.Equal(t, "mkdocs", string(result[0].BuildSystem))
 	assert.Equal(t, "default", string(result[0].BuildSystemSyntax))
+	assert.Equal(t, analyzerapi.ModuleRoleSite, result[0].Role)
 
 	// print result
 	for i, item := range result {
@@ -36,6 +37,7 @@ func TestAnalyzer_AnalyzeTechdocs(t *testing.T) {
 	assert.Equal(t, "techdocs", result[0].Name)
 	assert.Equal(t, "mkdocs", string(result[0].BuildSystem))
 	assert.Equal(t, "mkdocs-techdocs", string(result[0].BuildSystemSyntax))
+	assert.Equal(t, analyzerapi.ModuleRoleSite, result[0].Role)
 
 	// print result
 	for i, item := range result {

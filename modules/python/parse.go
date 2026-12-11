@@ -12,15 +12,23 @@ type PyProject struct {
 	Project          ProjectSection      `toml:"project"`
 	Tool             ToolSection         `toml:"tool"`
 	DependencyGroups map[string][]string `toml:"dependency-groups"`
+	BuildSystem      *BuildSystemSection `toml:"build-system"`
+}
+
+type BuildSystemSection struct {
+	Requires     []string `toml:"requires"`
+	BuildBackend string   `toml:"build-backend"`
 }
 
 type ProjectSection struct {
-	Name           string           `toml:"name"`
-	Version        string           `toml:"version"`
-	Description    string           `toml:"description"`
-	Readme         string           `toml:"readme"`
-	Authors        []AuthorsSection `toml:"authors"`
-	RequiresPython string           `toml:"requires-python"`
+	Name           string            `toml:"name"`
+	Version        string            `toml:"version"`
+	Description    string            `toml:"description"`
+	Readme         string            `toml:"readme"`
+	Authors        []AuthorsSection  `toml:"authors"`
+	RequiresPython string            `toml:"requires-python"`
+	Scripts        map[string]string `toml:"scripts"`
+	GUIScripts     map[string]string `toml:"gui-scripts"`
 }
 
 type AuthorsSection struct {
@@ -41,6 +49,7 @@ type PoetrySection struct {
 	RequiresPython string                        `toml:"requires-python"`
 	Dependencies   map[string]string             `toml:"dependencies"`
 	Groups         map[string]PoetryGroupSection `toml:"group"`
+	Scripts        map[string]any                `toml:"scripts"`
 }
 
 type PoetryGroupSection struct {

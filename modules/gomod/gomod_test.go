@@ -24,6 +24,7 @@ func TestGoModAnalyzer_Analyze(t *testing.T) {
 	assert.Equal(t, analyzerapi.ModuleTypeBuildSystem, result[0].Type)
 	assert.Equal(t, analyzerapi.BuildSystemGoMod, result[0].BuildSystem)
 	assert.Equal(t, analyzerapi.BuildSystemSyntaxDefault, result[0].BuildSystemSyntax)
+	assert.Equal(t, analyzerapi.ModuleRoleApplication, result[0].Role)
 	assert.NotNil(t, result[0].Language[analyzerapi.LanguageGolang])
 	assert.Equal(t, "1.23.0", result[0].Language[analyzerapi.LanguageGolang])
 	assert.Equal(t, "gomod", result[0].Dependencies[0].Type)

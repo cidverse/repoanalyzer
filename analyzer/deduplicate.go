@@ -9,7 +9,6 @@ import (
 // buildSystemPriority defines the specificity of a build system, a higher value is more specific
 var buildSystemPriority = map[analyzerapi.ProjectBuildSystem]int{
 	analyzerapi.BuildSystemRspress:         100,
-	analyzerapi.BuildSystemQuartz:          90,
 	analyzerapi.BuildSystemHugo:            110, // hugo sites may contain a go.mod for hugo modules
 	analyzerapi.BuildSystemMkdocs:          110, // mkdocs sites may contain a requirements.txt/pyproject.toml for plugins
 	analyzerapi.BuildSystemNpm:             10,

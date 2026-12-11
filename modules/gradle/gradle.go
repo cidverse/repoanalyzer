@@ -64,6 +64,7 @@ func (a Analyzer) Scan(ctx analyzerapi.AnalyzerContext) []*analyzerapi.ProjectMo
 			Discovery:         []analyzerapi.ProjectModuleDiscovery{{File: file}},
 			Type:              analyzerapi.ModuleTypeBuildSystem,
 			Category:          analyzerapi.ModuleCategoryJava,
+			Role:              detectRole(string(content)),
 			BuildSystem:       analyzerapi.BuildSystemGradle,
 			BuildSystemSyntax: buildSystemSyntax,
 			Language:          buildGradle.Languages,
